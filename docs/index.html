@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tissue Lens | Histology CNN explorer</title>
+<meta name="description" content="Explore a small CNN trained on PathMNIST and see how removing color affects predictions.">
+<link rel="stylesheet" href="style.css">
+<script src="assets/data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Tissue Lens</a>
+    <nav aria-label="Page sections"><a href="#explorer">Explore patches</a><a href="#evaluation">Evaluation</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">What happens when<br class="desktop-break"> you remove the color?</h1>
+    <p>Compare how a small CNN classifies the same PathMNIST tissue patches in color and grayscale.</p>
+  </section>
+  <section id="explorer" aria-labelledby="explore-title">
+    <div class="section-head"><h2 id="explore-title">Patch explorer</h2><span id="total-cases" class="small"></span></div>
+    <p id="load-error" hidden>Demo results are missing. Run the training script to generate them.</p>
+    <div class="lab" id="lab" hidden>
+      <div class="controls">
+        <label>Case filter<select id="filter">
+          <option value="all">All demo cases</option>
+          <option value="errors">Incorrect in selected mode</option>
+          <option value="lost">Correct in color, wrong in grayscale</option>
+        </select></label>
+        <label>Test patch<select id="cases"></select></label>
+        <div class="arrows"><button id="previous" aria-label="Previous patch">←</button><button id="next" aria-label="Next patch">→</button></div>
+      </div>
+      <div class="inspection">
+        <div class="viewer">
+          <div class="choices" aria-label="Image mode"><button data-mode="color" aria-pressed="true">Original color</button><button data-mode="gray" aria-pressed="false">Grayscale</button></div>
+          <div class="patch-frame"><img id="patch" width="252" height="252" alt=""></div>
+          <div class="viewer-foot"><label class="check"><input type="checkbox" id="overlay"> Grad-CAM overlay</label><span>28 × 28 pixels</span></div>
+        </div>
+        <div class="predictions">
+          <dl class="comparison">
+            <div><dt>Top prediction</dt><dd id="prediction"></dd></div>
+            <div><dt>Dataset label</dt><dd id="truth"></dd></div>
+          </dl>
+          <p id="status" class="status" aria-live="polite"></p>
+          <ul id="scores" class="scores" aria-label="Top three softmax scores"></ul>
+          <p id="paired" class="paired"></p>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Grad-CAM highlights regions associated with the predicted class. The heatmaps use separate scales for each prediction. Demo cases were selected to show different classes and failure modes.</p>
+  </section>
+  <section id="evaluation" aria-labelledby="eval-title">
+    <div class="section-head"><h2 id="eval-title">Held-out evaluation</h2></div>
+    <p id="eval-summary"></p>
+    <dl class="stats" id="stats"></dl>
+    <div class="matrix-heading">
+      <div><h3>Confusion matrix</h3><p class="small">Rows are dataset labels. Columns are predictions. Shading shows the share of each row.</p></div>
+      <label>Evaluation images<select id="matrix-mode"><option value="color">Original color</option><option value="gray">Grayscale</option></select></label>
+    </div>
+    <div id="matrix" class="matrix" tabindex="0" aria-label="Scrollable confusion matrix"></div>
+  </section>
+</main>
+<footer class="wrap footnote">Tissue patches from <a href="https://doi.org/10.5281/zenodo.10519652">PathMNIST</a>, reproduced under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Precomputed demo for model inspection.</footer>
+</body>
+</html>
